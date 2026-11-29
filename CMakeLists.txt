@@ -34,6 +34,7 @@ add_subdirectory(attacks)
 add_subdirectory(transformations)
 add_subdirectory(registration)
 add_subdirectory(entity)
+add_subdirectory(tests)
 
 target_link_libraries(autobossfight_lua_loader
 	PUBLIC

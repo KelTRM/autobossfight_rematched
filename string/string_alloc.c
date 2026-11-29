@@ -9,6 +9,7 @@
 #endif
 
 int Str_ReallocStr(String_t *str, size_t Codepoints, int PermitTrimming);
+Codepoint_t ParseCodepoint(const char *str, size_t *Length);
 
 size_t CountByteLeadingOnes(uint8_t Byte) {
 	size_t Count = 0;
@@ -39,20 +40,21 @@ String_t Str_ToString(const char *str) {
 	Codepoint_t Code = 0;
 
 	str--;
-	while (*(++str) != '\0') {
+	while (*str != '\0') {
 		size_t Ones = CountByteLeadingOnes(*str);
 
 		if (Ones != 0) {
-			Code = *str;
+			Code = *(str++);
 		} else {
-			
+			size_t Len;
+			ParseCodepoint(str, &Len);
 		}
 
 		// append codepoint
 		Str_ReallocStr(&String, String.Length + 1, 0);
 	}
 
-	return Str_CreateString();
+	return String;
 }
 
 char *Str_FromString(String_t *str) {
@@ -82,4 +84,21 @@ int Str_ReallocStr(String_t *str, size_t Codepoints, int PermitTrimming) {
 
 	str->Chars = NewChars;
 	return 0;
+}
+
+Codepoint_t ParseCodepoint(const char *str, size_t *Length) {
+	if (str == NULL || Length == NULL) return 0;
+
+	*Length = 0;
+
+	size_t Count = CountByteLeadingOnes(*str);
+	Codepoint_t Code = 0;
+	
+	for (size_t i = 0; i < Count; i++) {
+		if (*str == 0) {
+			return Code;
+		}
+
+		(*Length)++;
+	}
 }
