@@ -92,6 +92,7 @@ Codepoint_t ParseCodepoint(const char *str, size_t *Length) {
 	*Length = 0;
 
 	size_t Count = CountByteLeadingOnes(*str);
+	uint8_t Keep = (~0) >> Count;
 	Codepoint_t Code = 0;
 	
 	for (size_t i = 0; i < Count; i++) {
@@ -99,6 +100,10 @@ Codepoint_t ParseCodepoint(const char *str, size_t *Length) {
 			return Code;
 		}
 
+		Code <<= 6;
+		Code |= *str & Keep;
+
+		Keep = 0x7F;
 		(*Length)++;
 	}
 }
