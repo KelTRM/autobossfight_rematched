@@ -27,6 +27,16 @@ size_t CountByteLeadingOnes(uint8_t Byte) {
 	return Count;
 }
 
+size_t CountRequiredBits(uint64_t n) {
+#ifdef USE_STD_BIT
+	return stdc_bit_width(n);
+#endif
+
+	size_t Count = 0;
+	while (n > 0) { n >>= 1; Count++; }
+	return Count;
+}
+
 String_t Str_CreateString(void) {
 	return (String_t){
 		.StringIndicator=0xFF,
@@ -92,8 +102,7 @@ char *Str_FromString(String_t *str) {
 
 			TempLen = 1;
 		} else {
-			// TODO: implement bit_width to allow pre-c23 compilation
-			size_t BitsInCodepoint = stdc_bit_width(ch);
+			size_t BitsInCodepoint = CountRequiredBits(ch);
 
 			// lookup table would be best for byte count, but i'm too lazy to build one
 			size_t Bytes = BitsInCodepoint / 6 + 1;
