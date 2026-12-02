@@ -1,8 +1,23 @@
 cmake_minimum_required(VERSION 4.0.0)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+option(ANALYZE OFF)
+option(LINK_OPTIMIZATION OFF)
 
 project(autobossfight_rematched)
+
+if (${LINK_OPTIMIZATION})
+	include(CheckIPOSupported)
+	check_ipo_supported(RESULT support OUTPUT error)
+
+	if (supported)
+		message("Using Link-Time Optimizations")
+		set_property(GLOBAL PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+	else()
+		message("Cannot enable Link-Time Optimizations. Not supported")
+	endif()
+
+endif()
 
 if (MSVC)
 	add_compile_options(/W4)
