@@ -7,15 +7,15 @@
 void EquivalenceTest(const char *Original);
 
 int main(void) {
-	EquivalenceTest("Hello, World!\n");
-	EquivalenceTest("foobar\n");
-	EquivalenceTest("UNICODE GALORE 💀漢字もいくつか混ぜてみて。😶‍🌫️\n");
+	EquivalenceTest("Hello, World!");
+	EquivalenceTest("foobar");
+	EquivalenceTest("UNICODE GALORE 💀漢字もいくつか混ぜてみて。😶‍🌫️");
 
 	return 0;
 }
 
 void EquivalenceTest(const char *Original) {
-	printf("EquivalenceTest(%s)\n", Original);
+	printf("EquivalenceTest(\"%s\")\n", Original);
 	String_t str = Str_ToString(Original);
 	char *From = Str_FromString(&str);
 
