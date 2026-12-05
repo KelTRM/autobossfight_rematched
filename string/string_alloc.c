@@ -2,40 +2,10 @@
 #include<stdlib.h>
 #include<string.h>
 #include"strings.h"
-
-#if __STDC_VERSION__ >= 202311L
-
-#define USE_STD_BIT
-#include<stdbit.h>
-
-#endif
+#include"bits.h"
 
 int Str_ReallocStr(String_t *str, size_t Codepoints, int PermitTrimming);
 Codepoint_t ParseCodepoint(const char *str, size_t *Length);
-
-size_t CountByteLeadingOnes(uint8_t Byte) {
-#ifdef USE_STD_BIT
-	return stdc_leading_ones(Byte);
-#endif
-
-	size_t Count = 0;
-	while ((Byte & 0x80) != 0) {
-		Count++;
-		Byte <<= 1;
-	}
-
-	return Count;
-}
-
-size_t CountRequiredBits(uint64_t n) {
-#ifdef USE_STD_BIT
-	return stdc_bit_width(n);
-#endif
-
-	size_t Count = 0;
-	while (n > 0) { n >>= 1; Count++; }
-	return Count;
-}
 
 String_t Str_CreateString(void) {
 	return (String_t){
@@ -49,8 +19,6 @@ String_t Str_CreateString(void) {
 String_t Str_ToString(const char *str) {
 	if (str == NULL) return (String_t){ 0 };
 	String_t String = Str_CreateString();
-
-	// todo: convert UTF-8 string to list of codepoints
 	
 	Codepoint_t Code = 0;
 	size_t Length = 0;
@@ -160,28 +128,3 @@ int Str_ReallocStr(String_t *str, size_t Codepoints, int PermitTrimming) {
 	return 0;
 }
 
-Codepoint_t ParseCodepoint(const char *str, size_t *Length) {
-	if (str == NULL || Length == NULL) return 0;
-
-	*Length = 0;
-
-	size_t Count = CountByteLeadingOnes(*str);
-	uint8_t Keep = 0xFF >> Count;
-	Codepoint_t Code = 0;
-	
-	for (size_t i = 0; i < Count; i++) {
-		char ch = str[i];
-
-		if (ch == 0) {
-			return Code;
-		}
-
-		Code <<= 6;
-		Code |= ch & Keep;
-
-		Keep = 0x7F;
-		(*Length)++;
-	}
-
-	return Code;
-}
