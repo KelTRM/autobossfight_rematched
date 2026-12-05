@@ -11,8 +11,12 @@ String_t Str_Concat(String_t *a, String_t *b) {
 	size_t Length = a->Length + b->Length;
 	Str_ReallocStr(&String, Length, 1);
 
-	memcpy(String.Chars, a->Chars, a->Length);
-	memcpy(String.Chars + a->Length, b->Chars, b->Length);
+	size_t BytesA = a->Length * sizeof(Codepoint_t);
+	size_t BytesB = b->Length * sizeof(Codepoint_t);
+
+	memcpy(String.Chars, a->Chars, BytesA);
+	memcpy(String.Chars + a->Length, b->Chars, BytesB);
+	String.Length = Length;
 
 	return String;
 }
@@ -76,11 +80,13 @@ String_t Str_Merge(size_t n, ...) {
 			memcpy(
 				String.Chars + CurrentOffset,
 				str->Chars,
-				str->Length
+				str->Length * sizeof(Codepoint_t)
 			);
 
 			CurrentOffset += str->Length;
 		}
+
+		String.Length = CurrentOffset;
 	} else {
 		Str_DeleteString(&String);
 	}
