@@ -1,49 +1,96 @@
 #include <stdio.h>
 #include<stdlib.h>
 #include"../transformations/transformation.h"
-#include"../ui/strings.h"
+//#include"../ui/strings.h"
+#include"../string/strings.h"
 
-char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding) {
+//char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding) {
+String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding) {
 	char *NameColoredStr = GetEntityNameStr(Entity);
+	String_t NameColored = Str_ToString(NameColoredStr);
+
+	free(NameColoredStr);
 	
-	size_t ColoredLen = strlen(NameColoredStr);
+//	size_t ColoredLen = strlen(NameColoredStr);
 	size_t NormalLen = strlen(Entity->Name);
 
-	size_t ColoredAdditionalChars = ColoredLen - NormalLen;
+	size_t ColoredAdditionalChars = NameColored.Length - NormalLen;
 
-	char *NameStr = PadRight(NameColoredStr, NamePadding + ColoredAdditionalChars, ' ');
-	free(NameColoredStr);
-	if (NameStr == NULL) return NULL;
+//	char *NameStr = PadRight(NameColoredStr, NamePadding + ColoredAdditionalChars, ' ');
+	String_t NameStr = Str_PadRight(&NameColored, NamePadding + ColoredAdditionalChars, ' ');
+	Str_DeleteString(&NameColored);
+//	free(NameColoredStr);
+
+//	if (NameStr == NULL) return NULL;
 
 	const char *FormString = GetTransformationNameStr(Entity->EntityTransformation);
 	const char *RegularStr = Entity->EntityTransformation->TransformationName;
 	
 	if (FormString == NULL) FormString = RegularStr;
 	if (FormString == NULL) {
-		free(NameStr);
-		return NULL;
+//		free(NameStr);
+//		return NULL;
+		Str_DeleteString(&NameStr);
+		return (String_t){ 0 };
 	}
 
-	size_t PaddingAmount = (strlen(FormString) - strlen(RegularStr))+FormPadding+2;
+	String_t FormStr = Str_ToString(FormString);
+	String_t RegStr = Str_ToString(RegularStr);
 
-	char *str = alloca(PaddingAmount+1);
-	snprintf(str, PaddingAmount+1, "[%s]", FormString);
+	size_t PaddingAmount = (FormStr.Length - RegStr.Length)+FormPadding+2;
 
-	char *FormStr = PadLeft(str, PaddingAmount, ' ');
+	Str_DeleteString(&RegStr);
 
-	size_t len = snprintf(NULL, 0, "%s %s", NameStr, FormStr);
-	char *Buffer = malloc(len+1);
+	String_t FormDisp = (String_t){ 0 };
 
-	if (Buffer == NULL) {
-		free(NameStr);
-		free(FormStr);
-		return NULL;
+	char *str = malloc(PaddingAmount+1);
+	if (str == NULL) {
+		FormDisp = Str_ToString("[null]");
+	} else {
+		char *CForm = Str_FromString(&FormStr);
+		snprintf(str, PaddingAmount+1, "[%s]", CForm);
+
+		FormDisp = Str_ToString(str);
+
+		free(str);
 	}
 
-	snprintf(Buffer, len+1, "%s %s", NameStr, FormStr);
+	String_t FormDispStr = Str_PadLeft(&FormDisp, PaddingAmount, ' ');
+	Str_DeleteString(&FormDisp);
+//	char *FormStr = PadLeft(str, PaddingAmount, ' ');
 
-	free(NameStr);
-	free(FormStr);
+//	char *CName = Str_FromString(&NameStr);
+//	char *CForm = Str_FromString(&FormStr);
+	
+//	size_t len = snprintf(NULL, 0, "%s %s", CForm, CForm);
 
-	return Buffer;
+	char *str1 = Str_FromString(&FormDispStr);
+	char *str2 = Str_FromString(&NameStr);
+
+	free(str1);
+	free(str2);
+
+	String_t Str = Str_Merge(3, NameStr, " ", FormDispStr);
+
+//	char *Buffer = malloc(len+1);
+//	String_t String = (String_t){ 0 };
+
+//	if (Buffer != NULL) {
+//
+//		snprintf(Buffer, len+1, "%s %s", CName, CForm);
+//
+//		Str_ToString(Buffer);
+//
+//		free(Buffer);
+//		free(NameStr);
+//		free(FormStr);
+//	}
+
+
+	Str_DeleteString(&FormStr);
+	Str_DeleteString(&NameStr);
+//	free(NameStr);
+//	free(FormStr);
+
+	return Str;
 }

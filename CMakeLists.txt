@@ -104,6 +104,7 @@ target_link_libraries(autobossfight_entity_manager
 		autobossfight_ui_manager
 		autobossfight_lua_loader
 		autobossfight_transformations
+		autobossfight_string
 )
 
 target_link_libraries(autobossfight_string

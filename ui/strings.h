@@ -1,5 +1,9 @@
 #pragma once
 
+//#define DISABLE_STRINGS
+
+#ifndef DISABLE_STRINGS
+
 #include<stdint.h>
 #include<stddef.h>
 
@@ -19,3 +23,6 @@ char *IntToStr(uint64_t n);
 	);
 
 size_t GetLongestStringAtOffset(char **Elements, size_t ElementSize, size_t ElementCount, size_t Offset);
+
+#endif
+

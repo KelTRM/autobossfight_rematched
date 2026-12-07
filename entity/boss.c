@@ -12,7 +12,8 @@
 #include "transformation.h"
 #include"../ui/console_manager/console.h"
 #include"../ui/color/color.h"
-#include"../ui/strings.h"
+//#include"../ui/strings.h"
+#include"../string/strings.h"
 #include"../ui/ui.h"
 
 #define AttackMultiplierPercent(multiplier)	\
@@ -95,17 +96,24 @@ Entity_t CreateBoss(const char *Name, Health_t HP, int IsBot) {
 //	return 0;
 //}
 
-char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
+//char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
+String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
 
 static int BossDisplay(BUFHANDLE Where, Entity_t *Self, int ShowEnergy,
 			size_t HealthPadding, size_t NamePadding, size_t FormPadding) {
 	size_t PrintedChars = 0;
 	
-	char *HpStr = IntToStr(Self->HealthPoints);
-	char *HealthStr = PadLeft(HpStr, HealthPadding, ' ');
-	free(HpStr);
+//	char *HpStr = IntToStr(Self->HealthPoints);
+//	char *HealthStr = PadLeft(HpStr, HealthPadding, ' ');
+//	free(HpStr);
+	String_t HpStr = Str_IntToStrU64(Self->HealthPoints, 10);
+	String_t HealthStr = Str_PadLeft(&HpStr, HealthPadding, ' ');
+	Str_DeleteString(&HpStr);
 
-	char *DispStr = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
+//	char *DispStr = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
+	String_t DispString = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
+	char *DispStr = Str_FromString(&DispString);
+	Str_DeleteString(&DispString);
 
 	char *progressbar = ProgressBar(
 		AttackMultiplierPercent(Self->AttackMultiplier),
@@ -117,11 +125,15 @@ static int BossDisplay(BUFHANDLE Where, Entity_t *Self, int ShowEnergy,
 		}
 	);
 
+	char *CHP = Str_FromString(&HealthStr);
+
 	PrintedChars += bprintf(
 		Where,
 		"%s has %s hp",
-		DispStr, HealthStr
+		DispStr, CHP
 	);
+
+	if (CHP != NULL) free(CHP);
 
 	if (ShowEnergy)
 		PrintedChars += bprintf(
@@ -137,7 +149,7 @@ static int BossDisplay(BUFHANDLE Where, Entity_t *Self, int ShowEnergy,
 
 	free(progressbar);
 	free(DispStr);
-	free(HealthStr);
+//	free(HealthStr);
 
 	return PrintedChars;
 }

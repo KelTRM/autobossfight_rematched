@@ -5,10 +5,12 @@
 #include"entity.h"
 #include"transformation.h"
 #include"../ui/ui.h"
-#include"../ui/strings.h"
+//#include"../ui/strings.h"
+#include"../string/strings.h"
 #include"../ui/color/color.h"
 
-char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
+//char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
+String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding);
 
 const Health_t PlayerAttack = 20000;
 const Energy_t StartingEnergy = 100;
@@ -24,12 +26,18 @@ static int PlayerDisplay(BUFHANDLE Where,
 			size_t FormPadding) {
 	size_t PrintedChars = 0;
 
-	char *HpStr = IntToStr(Self->HealthPoints);
-	char *HealthStr = PadLeft(HpStr, HealthPadding, ' ');
-	free(HpStr);
+//	char *HpStr = IntToStr(Self->HealthPoints);
+//	char *HealthStr = PadLeft(HpStr, HealthPadding, ' ');
+//	free(HpStr);
+	String_t HpStr = Str_IntToStrU64(Self->HealthPoints, 10);
+	String_t HealthStr = Str_PadLeft(&HpStr, HealthPadding, ' ');
+	Str_DeleteString(&HpStr);
 
-	char *DispStr = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
+	// not gonna worry about stringifying it
+//	char *DispStr = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
+	String_t DispStr = GetEntityNameFormDisp(Self, NamePadding, FormPadding);
 
+	// nor this
 	char *progressbar = ProgressBar(
 		Self->Energy,
 		ENERGY_DISP_PRECISION,
@@ -40,9 +48,14 @@ static int PlayerDisplay(BUFHANDLE Where,
 		}
 	);
 
+	char *CHP = Str_FromString(&HealthStr);
+	char *CDisp = Str_FromString(&DispStr);
+
 	PrintedChars += bprintf(Where, "%s has %s hp",
-				DispStr,
-				HealthStr);
+				CDisp, CHP);
+
+	if (CHP != NULL) free(CHP);
+	if (CDisp != NULL) free(CDisp);
 
 	if (ShowEnergy)
 		PrintedChars += bprintf(Where, " %s (%d%%)", progressbar, Self->Energy);
@@ -50,8 +63,10 @@ static int PlayerDisplay(BUFHANDLE Where,
 	PrintedChars += bprintf(Where, "\n");
 
 	free(progressbar);
-	free(DispStr);
-	free(HealthStr);
+//	free(DispStr);
+//	free(HealthStr);
+	Str_DeleteString(&HealthStr);
+	Str_DeleteString(&DispStr);
 
 	return PrintedChars;
 }

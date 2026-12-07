@@ -12,6 +12,10 @@
 #include<stdint.h>
 #include<stddef.h>
 
+#ifndef max
+#define max(x, y)	((x)>(y)?(x):(y))
+#endif
+
 typedef uint32_t Codepoint_t;
 
 typedef struct {
@@ -35,8 +39,8 @@ void Str_DeleteString(String_t*);			// Deletes the string
 
 // All the ui/strings.h functions, using String_t
 
-String_t Str_PadLeft(String_t*, size_t Length, char With);	// Pads a string to length at the start
-String_t Str_PadRight(String_t*, size_t Length, char With);	// Pads a string to length at the end
+String_t Str_PadLeft(String_t*, size_t Length, Codepoint_t With);	// Pads a string to length at the start
+String_t Str_PadRight(String_t*, size_t Length, Codepoint_t With);	// Pads a string to length at the end
 
 // originally an internal function for ui/strings.h, but i'm keeping it here because it's useful
 //size_t CalculateDigitsInNumber(uint64_t n, int Radix);	// Returns the base-radix digits within a number
