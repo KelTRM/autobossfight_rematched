@@ -70,7 +70,7 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 	free(str1);
 	free(str2);
 
-	String_t Str = Str_Merge(3, NameStr, " ", FormDispStr);
+	String_t Str = Str_Merge(3, &NameStr, " ", &FormDispStr);
 
 //	char *Buffer = malloc(len+1);
 //	String_t String = (String_t){ 0 };
