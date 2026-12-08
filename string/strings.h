@@ -12,9 +12,7 @@
 #include<stdint.h>
 #include<stddef.h>
 
-#ifndef max
-#define max(x, y)	((x)>(y)?(x):(y))
-#endif
+#include"../utils/min_max.h"
 
 typedef uint32_t Codepoint_t;
 

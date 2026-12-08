@@ -6,8 +6,7 @@
 #include"../../debug/debug.h"
 #include"../../attacks/attack.h"
 #include"../../utils/offset.h"
-
-#define max(a,b)	((a)>(b)?(a):(b))
+#include"../../utils/min_max.h"
 
 // extern const char *PluginRegistrationsName;
 

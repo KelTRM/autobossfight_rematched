@@ -4,8 +4,6 @@
 #include"strings.h"
 #include"ui.h"
 
-#define max(x, y)	((x)>(y)?(x):(y))
-
 char *PadLeft(const char *str, size_t n, char ch) {
 	size_t Length = strlen(str);
 	size_t NewLength = max(n, Length);

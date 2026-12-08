@@ -7,7 +7,7 @@
 #include<stdint.h>
 #include<stddef.h>
 
-#define max(x, y)	((x)>(y)?(x):(y))
+#include"../utils/min_max.h"
 
 char *PadLeft(const char *str, size_t n, char ch);
 char *PadRight(const char *str, size_t n, char ch);
