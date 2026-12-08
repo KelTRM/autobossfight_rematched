@@ -1,6 +1,7 @@
-#include <stdio.h>
+#include<stdio.h>
 #include<stdlib.h>
 #include"entity.h"
+#include"../string/strings.h"
 
 Health_t DamageEntity(Entity_t *From, Entity_t *Target, Health_t Damage) {
 	Health_t DamageDealt;// = (Damage * From->AttackMultiplier) / ATTACK_MULTIPLIER_BASE;
@@ -75,18 +76,25 @@ Entity_t *GetEnemyAtIndex(Entity_t *From, size_t Index) {
 	return From->Enemies[Index];
 }
 
-char *GetEntityNameStr(Entity_t *Entity) {
+//char *GetEntityNameStr(Entity_t *Entity) {
+String_t GetEntityNameStr(Entity_t *Entity) {
 	char *EntityColor = GetColor(38, Entity->EntityColor);
 	char *ClearColor = GetClearColorStr();
 
-	const char *Format = "%s%s%s";
+	String_t str = Str_Merge(3, EntityColor, Entity->Name, ClearColor);
+	char *strc = Str_FromString(&str);
 
-	size_t Length = snprintf(NULL, 0, Format, EntityColor, Entity->Name, ClearColor);
-
-	char *str = malloc(Length+1);
-	snprintf(str, Length+1, Format, EntityColor, Entity->Name, ClearColor);
-
+	free(strc);
 	free(EntityColor);
+
+//	const char *Format = "%s%s%s";
+
+//	size_t Length = snprintf(NULL, 0, Format, EntityColor, Entity->Name, ClearColor);
+
+//	char *str = malloc(Length+1);
+//	snprintf(str, Length+1, Format, EntityColor, Entity->Name, ClearColor);
+
+//	free(EntityColor);
 
 	return str;
 }

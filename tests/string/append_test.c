@@ -58,5 +58,13 @@ void ConcatTest(char *str1, char *str2) {
 	Str_DeleteString(&String1);
 	Str_DeleteString(&String2);
 
+	Result = Str_Merge(2, str1, str2);
+	StrResult = Str_FromString(&Result);
+
+	assert(strcmp(Actual, StrResult) == 0);
+
+	Str_DeleteString(&Result);
+	free(StrResult);
+
 	free(Actual);
 }

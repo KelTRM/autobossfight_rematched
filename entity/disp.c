@@ -6,10 +6,11 @@
 
 //char *GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding) {
 String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t FormPadding) {
-	char *NameColoredStr = GetEntityNameStr(Entity);
-	String_t NameColored = Str_ToString(NameColoredStr);
+//	char *NameColoredStr = GetEntityNameStr(Entity);
+//	String_t NameColored = Str_ToString(NameColoredStr);
+	String_t NameColored = GetEntityNameStr(Entity);
 
-	free(NameColoredStr);
+//	free(NameColoredStr);
 	
 //	size_t ColoredLen = strlen(NameColoredStr);
 	size_t NormalLen = strlen(Entity->Name);

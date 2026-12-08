@@ -72,8 +72,10 @@ String_t Str_Merge(size_t n, ...) {
 			String_t *str = va_arg(args, String_t*);
 			if (str == NULL) continue;
 
-			if (str->StringIndicator != 0xFF)
-				str = DerivedList + DerivedIndex;
+			if (str->StringIndicator != 0xFF) {
+				str = DerivedList + (DerivedIndex++);
+//				DerivedIndex++;
+			}
 
 			if (str == NULL) continue;
 

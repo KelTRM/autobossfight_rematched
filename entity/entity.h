@@ -28,6 +28,7 @@ typedef int (*EntityDisplayHandler_t)(BUFHANDLE Where,
 #include"entity_ai.h"
 #include"player.h"
 #include"boss.h"
+#include"../string/strings.h"
 
 #include"../transformations/transformation.h"
 
@@ -75,7 +76,8 @@ Energy_t EnergizeEntity(Entity_t *Target, Energy_t Energy);
 size_t AddEntityEnemy(Entity_t *To, Entity_t *Enemy);
 Entity_t *GetEnemyAtIndex(Entity_t *From, size_t Index);
 
-char *GetEntityNameStr(Entity_t *Entity);
+//char *GetEntityNameStr(Entity_t *Entity);
+String_t GetEntityNameStr(Entity_t *Entity);
 
 int IsEntityAlive(Entity_t *Entity);
 int HasLivingEnemies(Entity_t *Entity);

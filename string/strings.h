@@ -51,7 +51,7 @@ String_t Str_IntToStrS64(int64_t n, int Radix);		// Returns (signed) n as a base
 // #if so _Generic can be used with newer stdc versions. assume signed on older stdc
 #if __STDC_VERSION__ >= 201112L
 
-#define IntToStr(n,radix)	(_Generic((n),		\
+#define Str_IntToStr(n,radix)	(_Generic((n),		\
 	int64_t:	IntToS64(n,radix)		\
 	uint64_t:	IntToU64((n),(radix))		\
 	default:	NULL				\
