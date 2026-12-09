@@ -3,7 +3,7 @@
 
 char Digits[] = "0123456789ABCDEF";
 
-size_t Rdx_CalculateDigitsInNumber(uint64_t n, int Radix) {
+size_t CalculateDigitsInNumber(uint64_t n, int Radix) {
 	size_t Count = 0;
 	do { Count++; } while ((n /= Radix) > 0);
 	return Count+((Count-1)/3);
@@ -11,7 +11,7 @@ size_t Rdx_CalculateDigitsInNumber(uint64_t n, int Radix) {
 
 //char *IntToStr(uint64_t n) {
 String_t Str_IntToStrU64(uint64_t n, int Radix) {
-	size_t RequiredDigits = Rdx_CalculateDigitsInNumber(n, Radix);
+	size_t RequiredDigits = CalculateDigitsInNumber(n, Radix);
 
 	size_t Index = RequiredDigits;
 	char *StringifiedNumber = malloc(++RequiredDigits);

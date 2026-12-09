@@ -172,7 +172,7 @@ void PrintAttack(Attack_t *Attack, size_t NamePadding, size_t MaxID) {
 	char *PaddedName = PadRight(Attack->AttackName, NamePadding+1, ' ');
 	PaddedName[NameLength] = ',';
 
-	size_t MaxDigits = CalculateDigitsInNumber(MaxID);
+	size_t MaxDigits = CalculateDigitsInNumber(MaxID, 10);
 
 	char *IdStr = IntToStr(Attack->ID);
 	char *ID = PadLeft(IdStr, MaxDigits, ' ');

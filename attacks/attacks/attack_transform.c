@@ -61,7 +61,8 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 	
 	Transformation_t *Transformation = AskTransformation();
 
-	char *Name = GetTransformationNameStr(Transformation);
+//	char *Name = GetTransformationNameStr(Transformation);
+	String_t Name = GetTransformationNameStr(Transformation);
 	if (Transformation->Cost > Target->Energy) {
 		printf("Insufficient energy to use form [%s]\n", Name);
 		return NothingAttack.Attack(Self, Target, Attacker);
@@ -76,6 +77,11 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 }
 
 static void Announcer(AttackData_t *d) {
-	char *FormName = GetTransformationNameStr(d->Target->EntityTransformation);
-	printf("%s transformed into %s.\n", d->Target->Name, FormName);
+//	char *FormName = GetTransformationNameStr(d->Target->EntityTransformation);
+	String_t FormName = GetTransformationNameStr(d->Target->EntityTransformation);
+	char *Form = Str_FromString(&FormName);
+
+	printf("%s transformed into %s.\n", d->Target->Name, Form);
+
+	free(Form);
 }

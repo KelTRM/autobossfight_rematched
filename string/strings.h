@@ -41,7 +41,7 @@ String_t Str_PadLeft(String_t*, size_t Length, Codepoint_t With);	// Pads a stri
 String_t Str_PadRight(String_t*, size_t Length, Codepoint_t With);	// Pads a string to length at the end
 
 // originally an internal function for ui/strings.h, but i'm keeping it here because it's useful
-//size_t CalculateDigitsInNumber(uint64_t n, int Radix);	// Returns the base-radix digits within a number
+size_t CalculateDigitsInNumber(uint64_t n, int Radix);	// Returns the base-radix digits within a number
 
 String_t Str_IntToStrU64(uint64_t n, int Radix);	// Returns (unsigned) n as a base-radix string
 String_t Str_IntToStrS64(int64_t n, int Radix);		// Returns (signed) n as a base-radix string

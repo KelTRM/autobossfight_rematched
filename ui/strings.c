@@ -33,14 +33,14 @@ char *PadRight(const char *str, size_t n, char ch) {
 	return NewStr;
 }
 
-size_t CalculateDigitsInNumber(uint64_t n) {
-	size_t Count = 0;
-	do { Count++; } while ((n /= 10) > 0);
-	return Count+((Count-1)/3);
-}
+//size_t CalculateDigitsInNumber(uint64_t n) {
+//	size_t Count = 0;
+//	do { Count++; } while ((n /= 10) > 0);
+//	return Count+((Count-1)/3);
+//}
 
 char *IntToStr(uint64_t n) {
-	size_t RequiredDigits = CalculateDigitsInNumber(n);
+	size_t RequiredDigits = CalculateDigitsInNumber(n, 10);
 
 	size_t Index = RequiredDigits;
 	char *StringifiedNumber = malloc(++RequiredDigits);

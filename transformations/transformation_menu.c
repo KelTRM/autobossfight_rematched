@@ -21,12 +21,13 @@ Transformation_t *AskTransformation(void) {
 	TransformationID_t MaxID = 0;
 	while (Iterator != NULL) {
 		CurrentTransformation = StepTransformationIterator(&Iterator);
-		char *Name = GetTransformationNameStr(CurrentTransformation);
+		String_t Name = GetTransformationNameStr(CurrentTransformation);
 
 		MaxFormLength = max(
 			MaxFormLength,
 			//UTF8_Strlen(CurrentTransformation->TransformationName)
-			UTF8_Strlen(Name)
+//			UTF8_Strlen(Name)
+			Name.Length
 		);
 
 //		free(Name);
@@ -35,33 +36,43 @@ Transformation_t *AskTransformation(void) {
 	}
 
 	Iterator = OpenTransformationIterator();
-	MaxID = CalculateDigitsInNumber(MaxID);
+//	MaxID = CalculateDigitsInNumber(MaxID);
+	MaxID = CalculateDigitsInNumber(MaxID, 10);
 
 	while (Iterator != NULL) {
 		CurrentTransformation = StepTransformationIterator(&Iterator);
 
-		char *FormName = GetTransformationNameStr(CurrentTransformation);
-		char *FormBuffer = alloca(MaxFormLength+3);
-		snprintf(FormBuffer, MaxFormLength+3,
-				"[%s]", FormName);
+//		char *FormName = GetTransformationNameStr(CurrentTransformation);
+		String_t FormName = GetTransformationNameStr(CurrentTransformation);
+//		char *FormBuffer = alloca(MaxFormLength+3);
+//		snprintf(FormBuffer, MaxFormLength+3,
+//				"[%s]", FormName);
+		String_t FormBuffer = Str_Merge(3, "[", &FormName, "]");
 
-		char *FormDisp = PadRight(FormBuffer, MaxFormLength+2, ' ');
+//		char *FormDisp = PadRight(FormBuffer, MaxFormLength+2, ' ');
+		String_t FormDisp = Str_PadRight(&FormBuffer, MaxFormLength+2, ' ');
+		Str_DeleteString(&FormBuffer);
 
-		char *IdBuffer = alloca(MaxID+1);
-		snprintf(IdBuffer, MaxID+3, "%lu",
-				CurrentTransformation->ID);
+//		char *IdBuffer = alloca(MaxID+1);
+//		snprintf(IdBuffer, MaxID+3, "%lu",
+//				CurrentTransformation->ID);
+		String_t ID = Str_IntToStrU64(CurrentTransformation->ID, 10);
+		String_t PaddedID = Str_PadLeft(&ID, MaxID, ' ');
 
-		char *IdStr = PadLeft(IdBuffer, MaxID, ' ');
+		char *IdBuf = Str_FromString(&PaddedID);
 
 		bprintf(Buffer, "To use form %s use %s -- %s (%lu cost. %lu%% upkeep)\n",
-			FormDisp, IdStr,
+			FormDisp, IdBuf,
 			CurrentTransformation->FormDescription,
 			CurrentTransformation->Cost,
 			CurrentTransformation->Upkeep
 		);
 
-		free(FormDisp);
-		free(IdStr);
+//		free(FormDisp);
+		Str_DeleteString(&FormDisp);
+		Str_DeleteString(&PaddedID);
+		Str_DeleteString(&ID);
+		free(IdBuf);
 	}
 
 	SwitchBuffer(Buffer);

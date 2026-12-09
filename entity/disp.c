@@ -24,21 +24,21 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 
 //	if (NameStr == NULL) return NULL;
 
-	const char *FormString = GetTransformationNameStr(Entity->EntityTransformation);
+	String_t FormString = GetTransformationNameStr(Entity->EntityTransformation);
 	const char *RegularStr = Entity->EntityTransformation->TransformationName;
 	
-	if (FormString == NULL) FormString = RegularStr;
-	if (FormString == NULL) {
+//	if (FormString == NULL) FormString = RegularStr;
+//	if (FormString == NULL) {
 //		free(NameStr);
 //		return NULL;
-		Str_DeleteString(&NameStr);
-		return (String_t){ 0 };
-	}
+//		Str_DeleteString(&NameStr);
+//		return (String_t){ 0 };
+//	}
 
-	String_t FormStr = Str_ToString(FormString);
+//	String_t FormStr = Str_ToString(FormString);
 	String_t RegStr = Str_ToString(RegularStr);
 
-	size_t PaddingAmount = (FormStr.Length - RegStr.Length)+FormPadding+2;
+	size_t PaddingAmount = (FormString.Length - RegStr.Length)+FormPadding+2;
 
 	Str_DeleteString(&RegStr);
 
@@ -48,7 +48,7 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 	if (str == NULL) {
 		FormDisp = Str_ToString("[null]");
 	} else {
-		char *CForm = Str_FromString(&FormStr);
+		char *CForm = Str_FromString(&FormString);
 		snprintf(str, PaddingAmount+1, "[%s]", CForm);
 
 		FormDisp = Str_ToString(str);
@@ -65,11 +65,11 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 	
 //	size_t len = snprintf(NULL, 0, "%s %s", CForm, CForm);
 
-	char *str1 = Str_FromString(&FormDispStr);
-	char *str2 = Str_FromString(&NameStr);
+//	char *str1 = Str_FromString(&FormDispStr);
+//	char *str2 = Str_FromString(&NameStr);
 
-	free(str1);
-	free(str2);
+//	free(str1);
+//	free(str2);
 
 	String_t Str = Str_Merge(3, &NameStr, " ", &FormDispStr);
 
@@ -88,7 +88,7 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 //	}
 
 
-	Str_DeleteString(&FormStr);
+	Str_DeleteString(&FormString);
 	Str_DeleteString(&NameStr);
 //	free(NameStr);
 //	free(FormStr);

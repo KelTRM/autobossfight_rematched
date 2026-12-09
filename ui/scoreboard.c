@@ -44,7 +44,7 @@ int RefreshScoreboard(int PreserveCursorPosition) {
 			MaximumHealth = CurrentEntity->HealthPoints;
 	}
 
-	size_t MaximumHealthDigits = CalculateDigitsInNumber(MaximumHealth);
+	size_t MaximumHealthDigits = CalculateDigitsInNumber(MaximumHealth, 10);
 
 	for (size_t i = 0; i < EntityCount; i++) {
 		if (Entities[i].DisplayEntity != NULL) {

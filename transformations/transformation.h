@@ -33,11 +33,11 @@ struct Transformation {
 	TransformationID_t ID;
 
 	void *LuaData;
-	char *DisplayString;
+	String_t DisplayString;
 };
 
 Energy_t MaintainTransformation(Transformation_t *Self, Entity_t *Possessor);
-char *GetTransformationNameStr(Transformation_t *NameStr);
+String_t GetTransformationNameStr(Transformation_t *NameStr);
 
 extern Transformation_t BaseTransformation;
 extern Transformation_t BossTransformation;
