@@ -42,19 +42,21 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 
 	Str_DeleteString(&RegStr);
 
-	String_t FormDisp = (String_t){ 0 };
+//	String_t FormDisp = (String_t){ 0 };
 
-	char *str = malloc(PaddingAmount+1);
-	if (str == NULL) {
-		FormDisp = Str_ToString("[null]");
-	} else {
-		char *CForm = Str_FromString(&FormString);
-		snprintf(str, PaddingAmount+1, "[%s]", CForm);
+//	char *str = malloc(PaddingAmount+1);
+//	if (str == NULL) {
+//		FormDisp = Str_ToString("[null]");
+//	} else {
+//		char *CForm = Str_FromString(&FormString);
+//		snprintf(str, PaddingAmount+1, "[%s]", CForm);
 
-		FormDisp = Str_ToString(str);
+//		FormDisp = Str_ToString(str);
 
-		free(str);
-	}
+//		free(str);
+//	}
+
+	String_t FormDisp = Str_Merge(3, "[", &FormString, "]");
 
 	String_t FormDispStr = Str_PadLeft(&FormDisp, PaddingAmount, ' ');
 	Str_DeleteString(&FormDisp);

@@ -1,8 +1,9 @@
 cmake_minimum_required(VERSION 4.0.0)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-option(ANALYZE OFF)
+option(SANITIZE OFF)
 option(LINK_OPTIMIZATION OFF)
+option(ANALYZE OFF)
 
 project(autobossfight_rematched)
 
@@ -17,6 +18,11 @@ if (${LINK_OPTIMIZATION})
 		message("Cannot enable Link-Time Optimizations. Not supported")
 	endif()
 
+endif()
+
+if (${SANITIZE})
+	add_compile_options(-fsanitize=address)
+	add_link_options(-fsanitize=address)
 endif()
 
 if (MSVC)
