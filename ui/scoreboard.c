@@ -36,9 +36,9 @@ int RefreshScoreboard(int PreserveCursorPosition) {
 		Entity_t *CurrentEntity = Entities + i;
 
 		Transformation_t *EntityForm = CurrentEntity->EntityTransformation;
-		size_t EntityFormNameLength = strlen(EntityForm->TransformationName);
+//		size_t EntityFormNameLength = strlen(EntityForm->TransformationName);
 
-		MaximumFormNameLength = max(EntityFormNameLength, MaximumFormNameLength);
+		MaximumFormNameLength = max(EntityForm->Name.Length, MaximumFormNameLength);
 
 		if (CurrentEntity->HealthPoints > MaximumHealth)
 			MaximumHealth = CurrentEntity->HealthPoints;

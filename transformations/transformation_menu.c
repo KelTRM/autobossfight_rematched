@@ -59,11 +59,14 @@ Transformation_t *AskTransformation(void) {
 		String_t ID = Str_IntToStrU64(CurrentTransformation->ID, 10);
 		String_t PaddedID = Str_PadLeft(&ID, MaxID, ' ');
 
+		char *FormDesc = Str_FromString(
+			&CurrentTransformation->Description
+		);
+
 		char *IdBuf = Str_FromString(&PaddedID);
 
 		bprintf(Buffer, "To use form %s use %s -- %s (%lu cost. %lu%% upkeep)\n",
-			FormDisp, IdBuf,
-			CurrentTransformation->FormDescription,
+			FormDisp, IdBuf, FormDesc,
 			CurrentTransformation->Cost,
 			CurrentTransformation->Upkeep
 		);

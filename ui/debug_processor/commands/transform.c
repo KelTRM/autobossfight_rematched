@@ -2,6 +2,7 @@
 #include<limits.h>
 #include"../transformations/transformation_manager.h"
 #include"../debug_processor.h"
+#include "transformation.h"
 
 int SetForm(int argc, const char **argv) {
 	if (ParamRange(argc, argv, 3, INT_MAX))
@@ -30,8 +31,13 @@ int SetForm(int argc, const char **argv) {
 
 	Target->EntityTransformation = Form;
 
+	String_t FormName = GetTransformationNameStr(Form);
+	char *Name = Str_FromString(&FormName);
+
 	printf("Set form of entity %s to %s\n",
-			Target->Name, Form->TransformationName);
+			Target->Name, Name);
+
+	free(Name);
 
 	return 0;
 }

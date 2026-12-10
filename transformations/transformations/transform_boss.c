@@ -18,10 +18,10 @@
 static Energy_t BossMaintainTransformation(Transformation_t *Self, Entity_t *Possessor);
 
 Transformation_t BossTransformation = {
-	.TransformationName=TRANSFORMATION_NAME,
-	.Identifier=TRANSFORMATION_IDENTIFIER,
-	.FormDescription=TRANSFORMATION_DESCRIPTION,
+	.UTF_Name=TRANSFORMATION_NAME,
+	.UTF_Desc=TRANSFORMATION_DESCRIPTION,
 
+	.Identifier=TRANSFORMATION_IDENTIFIER,
 	.FormColor=COLOR_DARKGRAY,
 
 	.Cost=TRANSFORMATION_COST,

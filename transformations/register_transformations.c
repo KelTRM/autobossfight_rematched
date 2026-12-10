@@ -6,7 +6,7 @@
 #include"transformation_manager.h"
 #include"../debug/debug.h"
 
-const Transformation_t *TransformationsToRegister[] = {
+Transformation_t *TransformationsToRegister[] = {
 	&BaseTransformation,
 	&SuperTransformation
 };
@@ -39,15 +39,18 @@ size_t InitTransformations(void *Lua) {
 	write_verbose(Info, "Loaded vanilla transformation plugin of block count=%zu", Size);
 
 	for (size_t i = 0; i < TransformationCount; i++) {
+		TransformationsToRegister[i]->Name = Str_ToString(TransformationsToRegister[i]->UTF_Name);
+		TransformationsToRegister[i]->Description = Str_ToString(TransformationsToRegister[i]->UTF_Desc);
 		RegisteredAttacks +=
 			AddRegistrationToPlugin(&mgr, PluginID,
 				(void*)TransformationsToRegister[i],
 				(void*)offsetof(Transformation_t, ID),
 				sizeof(Transformation_t)
 			);
-			RegisterTransformation(
-				(Transformation_t*)TransformationsToRegister[i]
-			);
+
+		RegisterTransformation(
+			(Transformation_t*)TransformationsToRegister[i]
+		);
 	}
 
 	RegisterLuaTransformations(Lua, &mgr);

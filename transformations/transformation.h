@@ -15,8 +15,12 @@ typedef Health_t (*GetTransformedAttack_t)(Transformation_t *Self, Entity_t *Fro
 typedef Energy_t (*Maintain_t)(Transformation_t *Self, Entity_t *Possessor);
 
 struct Transformation {
-	char *TransformationName;
-	const char *FormDescription;
+	const char *UTF_Name;
+	const char *UTF_Desc;
+
+	String_t Name;
+	String_t Description;
+//	const char *FormDescription;
 //	Color_t FormColor;
 	uint32_t FormColor;
 

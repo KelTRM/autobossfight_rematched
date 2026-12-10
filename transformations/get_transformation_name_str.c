@@ -19,7 +19,7 @@ String_t GetTransformationNameStr(Transformation_t *NameStr) {
 	// would return TransformationName, but could result in accidentally freeing it
 //	if (Buffer == NULL) return Str_CreateString();
 
-	String_t Result = Str_Merge(3, ColorStr, NameStr->TransformationName, ClearStr);
+	String_t Result = Str_Merge(3, ColorStr, &NameStr->Name, ClearStr);
 //	strcpy(Buffer, ColorStr);
 //	strcat(Buffer, NameStr->TransformationName);
 //	strcat(Buffer, ClearStr);

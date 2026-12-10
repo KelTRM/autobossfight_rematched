@@ -25,7 +25,7 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 //	if (NameStr == NULL) return NULL;
 
 	String_t FormString = GetTransformationNameStr(Entity->EntityTransformation);
-	const char *RegularStr = Entity->EntityTransformation->TransformationName;
+//	String_t RegularStr = Entity->EntityTransformation->Name;
 	
 //	if (FormString == NULL) FormString = RegularStr;
 //	if (FormString == NULL) {
@@ -36,11 +36,11 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 //	}
 
 //	String_t FormStr = Str_ToString(FormString);
-	String_t RegStr = Str_ToString(RegularStr);
+//	String_t RegStr = Str_ToString(RegularStr);
 
-	size_t PaddingAmount = (FormString.Length - RegStr.Length)+FormPadding+2;
+	size_t PaddingAmount = (FormString.Length - Entity->EntityTransformation->Name.Length)+FormPadding+2;
 
-	Str_DeleteString(&RegStr);
+//	Str_DeleteString(&RegStr);
 
 //	String_t FormDisp = (String_t){ 0 };
 

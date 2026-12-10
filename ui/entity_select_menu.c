@@ -14,8 +14,9 @@ Entity_t *SelectEntity(Entity_t **Entities, size_t EntityCount) {
 		size_t NameLen = strlen(Entities[i]->Name);
 		if (NameLen > NamePad) NamePad = NameLen;
 
-		size_t FormLen = strlen(Entities[i]->EntityTransformation->TransformationName);
-		if (FormLen > FormPad) FormPad = FormLen;
+//		size_t FormLen = strlen(Entities[i]->EntityTransformation->TransformationName);
+		if (Entities[i]->EntityTransformation->Name.Length > FormPad)
+			FormPad = Entities[i]->EntityTransformation->Name.Length;
 	}
 
 	for (size_t i = 0; i < EntityCount; i++) {

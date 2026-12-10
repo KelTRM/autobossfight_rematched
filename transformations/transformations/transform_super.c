@@ -14,9 +14,12 @@
 #define TRANSFORMATION_MULTIPLIER	ToFixed(2)
 
 Transformation_t SuperTransformation = {
-	.TransformationName=TRANSFORMATION_NAME,
+//	.TransformationName=TRANSFORMATION_NAME,
+//	.FormDescription=TRANSFORMATION_DESCRIPTION,
+	.UTF_Name=TRANSFORMATION_NAME,
+	.UTF_Desc=TRANSFORMATION_DESCRIPTION,
+
 	.Identifier=TRANSFORMATION_IDENTIFIER,
-	.FormDescription=TRANSFORMATION_DESCRIPTION,
 
 	.FormColor=0xFFFF00,
 
