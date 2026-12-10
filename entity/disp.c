@@ -90,7 +90,7 @@ String_t GetEntityNameFormDisp(Entity_t *Entity, size_t NamePadding, size_t Form
 //	}
 
 
-	Str_DeleteString(&FormString);
+//	Str_DeleteString(&FormString);
 	Str_DeleteString(&NameStr);
 //	free(NameStr);
 //	free(FormStr);
