@@ -32,6 +32,7 @@ Codepoint_t Str_AtIndex(String_t*);
 String_t Str_Concat(String_t*, String_t*);		// Concatinates 2 strings
 String_t Str_Merge(size_t n, ...);			// Concatinates all n strings into one string
 String_t Str_Copy(String_t*);
+String_t Str_Slice(String_t *str, size_t first, size_t last);	// Returns a slice into a string. NOTE: Does NOT allocate its own memory
 
 void Str_DeleteString(String_t*);			// Deletes the string
 

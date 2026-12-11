@@ -55,14 +55,22 @@ Transformation_t *AskTransformation(void) {
 		String_t PaddedID = Str_PadLeft(&ID, MaxID, ' ');
 
 //		char *C_FormDesc = Str_FromString(&CurrentTransformation->Description);
+		String_t DescDisp = Str_Slice(
+			&CurrentTransformation->Description,
+			0, 20
+		);
+
+		char *C_DescDisp = Str_FromString(&DescDisp);
 		char *C_FormDisp = Str_FromString(&FormDisp);
 
 		char *IdBuf = Str_FromString(&PaddedID);
 
-		bprintf(Buffer, "To use form %s use %s -- %s (%lu cost. %lu%% upkeep)\n",
+		bprintf(Buffer, "To use form %s use %s -- %s%s (%lu cost. %lu%% upkeep)\n",
 			C_FormDisp,
 //			CurrentTransformation->UTF_Name,
-			IdBuf, CurrentTransformation->UTF_Desc,
+			IdBuf,
+//			CurrentTransformation->UTF_Desc,
+			C_DescDisp, DescDisp.Length < CurrentTransformation->Description.Length ? "..." : "",
 			CurrentTransformation->Cost,
 			CurrentTransformation->Upkeep
 		);
@@ -72,7 +80,7 @@ Transformation_t *AskTransformation(void) {
 		Str_DeleteString(&PaddedID);
 		Str_DeleteString(&ID);
 		free(IdBuf);
-//		free(C_FormDesc);
+		free(C_DescDisp);
 		free(C_FormDisp);
 	}
 
