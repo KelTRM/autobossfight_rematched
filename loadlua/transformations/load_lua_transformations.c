@@ -101,7 +101,8 @@ size_t RegisterLuaTransformations(void *LuaState, RegistrationMgr_t *Manager) {
 			free(tbl.LuaData);
 			if (Count == 0) {
 				free(t->LuaData);
-				free(t->TransformationName);
+//				free(t->TransformationName);
+				Str_DeleteString(&tbl.Name);
 				free(t->Identifier);
 			}
 
@@ -137,11 +138,14 @@ Transformation_t ConvertTableToTransformation(lua_State *L, PluginID_t ID, const
 		return Form;
 
 	GetFieldWithType(L, -1, "name", LUA_TSTRING);
-	Form.TransformationName = (char*)lua_tostring(L, -1);
+//	Form.TransformationName = (char*)lua_tostring(L, -1);
+	Form.UTF_Name = lua_tostring(L, -1);
+	Form.Name = Str_ToString(Form.UTF_Name);
 	lua_pop(L, 1);
 	
 	GetFieldWithType(L, -1, "description", LUA_TSTRING);
-	Form.FormDescription = lua_tostring(L, -1);
+	Form.UTF_Desc = lua_tostring(L, -1);
+	Form.Description = Str_ToString(Form.UTF_Desc);
 	lua_pop(L, 1);
 
 	GetFieldWithType(L, -1, "color", LUA_TNUMBER);
@@ -179,7 +183,7 @@ Transformation_t ConvertTableToTransformation(lua_State *L, PluginID_t ID, const
 	lua_pop(L, 2);
 
 	write_verbose(Debug, "got entry of { %s,%s,%d,%d,%d }",
-		Form.Identifier, Form.TransformationName,
+		Form.Identifier, Form.UTF_Name,
 		Form.Cost, Form.Upkeep, Form.TransformationMultiplier);
 
 	Form.LuaData = malloc(sizeof(struct LuaPluginLocation));
@@ -201,17 +205,22 @@ size_t CopyTransformation(Transformation_t *From, Transformation_t *To) {
 		return 0;
 	memcpy(To, From, sizeof(Transformation_t));
 	
-	if (From->TransformationName != NULL) {
-		To->TransformationName = malloc(strlen(From->TransformationName)+1);
-		if (To->TransformationName != NULL)
-			strcpy(To->TransformationName, From->TransformationName);
+	if (From->UTF_Name != NULL) {
+		To->UTF_Name = malloc(strlen(From->UTF_Name)+1);
+		if (To->UTF_Name != NULL)
+			strcpy((char*)To->UTF_Name, From->UTF_Name);
 	}
 
-	if (From->FormDescription != NULL) {
-		To->FormDescription = malloc(strlen(From->FormDescription)+1);
-		if (To->FormDescription != NULL)
-			strcpy((char*)To->FormDescription, From->FormDescription);
+	if (From->UTF_Desc != NULL) {
+		To->UTF_Desc = malloc(strlen(From->UTF_Desc)+1);
+		if (To->UTF_Desc != NULL)
+			strcpy((char*)To->UTF_Desc, From->UTF_Desc);
 	}
+
+	To->Name = Str_Copy(&From->Name);
+	To->Description = Str_Copy(&From->Description);
+//	To->Name = Str_ToString(To->UTF_Name);
+//	To->Description = Str_ToString(To->UTF_Desc);
 
 	if (To->Identifier != NULL) {
 		To->Identifier = malloc(strlen(From->Identifier)+1);

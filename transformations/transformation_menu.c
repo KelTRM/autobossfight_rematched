@@ -23,12 +23,7 @@ Transformation_t *AskTransformation(void) {
 		CurrentTransformation = StepTransformationIterator(&Iterator);
 		String_t Name = GetTransformationNameStr(CurrentTransformation);
 
-		MaxFormLength = max(
-			MaxFormLength,
-			//UTF8_Strlen(CurrentTransformation->TransformationName)
-//			UTF8_Strlen(Name)
-			Name.Length
-		);
+		MaxFormLength = max(MaxFormLength, Name.Length);
 
 //		free(Name);
 
@@ -59,14 +54,15 @@ Transformation_t *AskTransformation(void) {
 		String_t ID = Str_IntToStrU64(CurrentTransformation->ID, 10);
 		String_t PaddedID = Str_PadLeft(&ID, MaxID, ' ');
 
-		char *FormDesc = Str_FromString(
-			&CurrentTransformation->Description
-		);
+//		char *C_FormDesc = Str_FromString(&CurrentTransformation->Description);
+		char *C_FormDisp = Str_FromString(&FormDisp);
 
 		char *IdBuf = Str_FromString(&PaddedID);
 
 		bprintf(Buffer, "To use form %s use %s -- %s (%lu cost. %lu%% upkeep)\n",
-			FormDisp, IdBuf, FormDesc,
+			C_FormDisp,
+//			CurrentTransformation->UTF_Name,
+			IdBuf, CurrentTransformation->UTF_Desc,
 			CurrentTransformation->Cost,
 			CurrentTransformation->Upkeep
 		);
@@ -76,6 +72,8 @@ Transformation_t *AskTransformation(void) {
 		Str_DeleteString(&PaddedID);
 		Str_DeleteString(&ID);
 		free(IdBuf);
+//		free(C_FormDesc);
+		free(C_FormDisp);
 	}
 
 	SwitchBuffer(Buffer);

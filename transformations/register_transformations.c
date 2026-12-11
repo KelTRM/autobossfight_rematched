@@ -19,6 +19,8 @@ size_t RegisterLuaTransformations(void *LuaState, RegistrationMgr_t *Manager);
 size_t InitTransformations(void *Lua) {
 	InitTransformationRegistrar();
 
+	BossTransformation.Name = Str_ToString(BossTransformation.UTF_Name);
+
 	RegistrationMgr_t mgr = OpenPluginAllocator(0);
 
 	size_t TransformationCount =

@@ -128,3 +128,14 @@ int Str_ReallocStr(String_t *str, size_t Codepoints, int PermitTrimming) {
 	return 0;
 }
 
+String_t Str_Copy(String_t *str) {
+	String_t String = Str_CreateString();
+
+	Str_ReallocStr(&String, str->Length, 1);
+	if (String.Chars == NULL) return String;
+
+	memcpy(String.Chars, str->Chars, str->Length * sizeof(Codepoint_t));
+	String.Length = str->Length;
+
+	return String;
+}
