@@ -1,7 +1,7 @@
 build
 .config
 .clangd
-*.txt
-lua/*.lua
+*.ign.*
 *.log
+lua/*.lua
 Testing
