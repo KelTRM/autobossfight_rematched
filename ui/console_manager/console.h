@@ -21,7 +21,11 @@ int CopyBuffer(BUFHANDLE From, BUFHANDLE To);
 void ClearScreen(void);
 void RefreshScreen(void);
 
-int bprintf(BUFHANDLE b, const char *format, ...);
+int
+#ifdef __GNUC__
+__attribute__((format(printf,2,3)))
+#endif
+bprintf(BUFHANDLE b, const char *format, ...);
 int PutsBuffer(BUFHANDLE b, const char *str, size_t StrLen);
 void AttachBufferFile(BUFHANDLE Buffer, FILE *Destination, int CloseOnDeletion);
 

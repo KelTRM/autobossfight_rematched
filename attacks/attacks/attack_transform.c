@@ -68,7 +68,9 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 		return NothingAttack.Attack(Self, Target, Attacker);
 	}
 	
-	printf("Using transformation %s.\n", Name);
+	char *cstr = Str_FromString(&Name);
+	printf("Using transformation %s.\n", cstr);
+	free(cstr);
 
 	Target->EntityTransformation = Transformation;
 	RemoveEnergy(Target, Transformation->Cost);

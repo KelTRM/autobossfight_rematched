@@ -9,6 +9,8 @@
 #include"../utils/sleep.h"
 #include"../debug/debug.h"
 
+#define MAX_FORM_DESC		15
+
 Transformation_t *AskTransformation(void) {
 	BUFHANDLE MainBuffer = ActiveBuffer;
 	BUFHANDLE Buffer = CreateBuffer();
@@ -21,18 +23,16 @@ Transformation_t *AskTransformation(void) {
 	TransformationID_t MaxID = 0;
 	while (Iterator != NULL) {
 		CurrentTransformation = StepTransformationIterator(&Iterator);
-		String_t Name = GetTransformationNameStr(CurrentTransformation);
+//		String_t Name = GetTransformationNameStr(CurrentTransformation);
 
-		MaxFormLength = max(MaxFormLength, Name.Length);
-
-//		free(Name);
-
+		MaxFormLength = max(MaxFormLength, CurrentTransformation->Name.Length);
 		MaxID = max(MaxID, CurrentTransformation->ID);
 	}
 
 	Iterator = OpenTransformationIterator();
-//	MaxID = CalculateDigitsInNumber(MaxID);
 	MaxID = CalculateDigitsInNumber(MaxID, 10);
+
+	write_verbose(AskTransformation, "MaxFormLen=%zu", MaxFormLength);
 
 	while (Iterator != NULL) {
 		CurrentTransformation = StepTransformationIterator(&Iterator);
@@ -44,8 +44,10 @@ Transformation_t *AskTransformation(void) {
 //				"[%s]", FormName);
 		String_t FormBuffer = Str_Merge(3, "[", &FormName, "]");
 
+		size_t Padding = (FormName.Length - CurrentTransformation->Name.Length) + MaxFormLength+2;
+
 //		char *FormDisp = PadRight(FormBuffer, MaxFormLength+2, ' ');
-		String_t FormDisp = Str_PadRight(&FormBuffer, MaxFormLength+2, ' ');
+		String_t FormDisp = Str_PadRight(&FormBuffer, Padding, ' ');
 		Str_DeleteString(&FormBuffer);
 
 //		char *IdBuffer = alloca(MaxID+1);
@@ -57,7 +59,7 @@ Transformation_t *AskTransformation(void) {
 //		char *C_FormDesc = Str_FromString(&CurrentTransformation->Description);
 		String_t DescDisp = Str_Slice(
 			&CurrentTransformation->Description,
-			0, 20
+			0, MAX_FORM_DESC
 		);
 
 		char *C_DescDisp = Str_FromString(&DescDisp);
