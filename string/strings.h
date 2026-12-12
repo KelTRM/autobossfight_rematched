@@ -27,7 +27,7 @@ String_t Str_CreateString(void);			// Creates an empty string
 String_t Str_ToString(const char*);			// Converts a C-string to a String_t
 char *Str_FromString(String_t*);			// Generates a C-string from a String_t
 
-Codepoint_t Str_AtIndex(String_t*);
+Codepoint_t Str_AtIndex(String_t*, size_t idx);
 
 String_t Str_Concat(String_t*, String_t*);		// Concatinates 2 strings
 String_t Str_Merge(size_t n, ...);			// Concatinates all n strings into one string
