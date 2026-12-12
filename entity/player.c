@@ -58,7 +58,7 @@ static int PlayerDisplay(BUFHANDLE Where,
 	if (CDisp != NULL) free(CDisp);
 
 	if (ShowEnergy)
-		PrintedChars += bprintf(Where, " %s (%d%%)", progressbar, Self->Energy);
+		PrintedChars += bprintf(Where, " %s (%ld%%)", progressbar, Self->Energy);
 
 	PrintedChars += bprintf(Where, "\n");
 

@@ -68,6 +68,6 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 }
 
 static void Announcer(AttackData_t *Self) {
-	printf("%s healed %s by %llu health.\n",
+	printf("%s healed %s by %lu health.\n",
 			Self->Attacker->Name, Self->Target->Name, Self->Damage);
 }

@@ -22,7 +22,7 @@ int ProcessDebugCmd(const char *Cmd) {
 	ssize_t Index = GetCommand(Cmd, &argc, &args);
 
 	if (Index < 0) {
-		printf("failed to read command with error %d", Index);
+		printf("failed to read command with error %zi", Index);
 		return -1;
 	}
 

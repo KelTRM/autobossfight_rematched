@@ -75,6 +75,6 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 }
 
 static void Announcer(AttackData_t *Attack) {
-	printf("%s has revived %s, giving him %llu hp.\n",
+	printf("%s has revived %s, giving him %lu hp.\n",
 			Attack->Attacker->Name, Attack->Target->Name, Attack->Damage);
 }

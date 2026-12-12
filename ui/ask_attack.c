@@ -51,7 +51,7 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 //		PrintAttack(CurrentAttack, AttackIndex);
 //	}
 
-	printf("\nCurrent round: %d\n\nIt's currently %s's turn.\n", Round, CurrentPlayer->Name);
+	printf("\nCurrent round: %ld\n\nIt's currently %s's turn.\n", Round, CurrentPlayer->Name);
 	write_log(Info, "Currently playing - %s", CurrentPlayer->Name);
 
 	if (GetEnemyAtIndex(CurrentPlayer, 0) == NULL) {
@@ -142,6 +142,10 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 		flush_debug();
 	}
 
+	if (Attack == NULL) {
+		printf("Current attack is unknown.");
+	}
+
 	size_t AttackeeCount;
 	Entity_t **Attackees = GetApplicableEntities(
 		Attack,
@@ -154,7 +158,8 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 	if (AttackeeCount > 1) {
 		Target = SelectEntity(Attackees, AttackeeCount);
 		if (Target == NULL) {
-			printf("Failed to read target for '%s'. Defaulting to self\n");
+			printf("Failed to read target for '%s'. Defaulting to self\n",
+					Attack->AttackName);
 			Target = CurrentPlayer;
 		}
 	} else {
@@ -180,17 +185,16 @@ void PrintAttack(Attack_t *Attack, size_t NamePadding, size_t MaxID) {
 
 	if (Attack->FirstAvailableRound > 0) {
 		GetTerminalForegroundColorStr(100, 100, 100);
-		printf(ATTACK_DISPLAY_FORMAT " (Available round %d+)",
+		printf(ATTACK_DISPLAY_FORMAT " (Available round %ld+)",
 				PaddedName, ID,
 				Attack->FirstAvailableRound);
 		ResetTerminalForegroundColorStr();
 	} else {
 		printf(ATTACK_DISPLAY_FORMAT,
-				PaddedName, ID,
-				Attack->MinimumEnergy);
+				PaddedName, ID);
 
 		if (Attack->MinimumEnergy > 0)
-			printf(" (Requires at least %d%% energy)", Attack->MinimumEnergy);
+			printf(" (Requires at least %ld%% energy)", Attack->MinimumEnergy);
 	}
 
 	free(ID);

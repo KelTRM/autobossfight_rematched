@@ -138,7 +138,7 @@ static int BossDisplay(BUFHANDLE Where, Entity_t *Self, int ShowEnergy,
 	if (ShowEnergy)
 		PrintedChars += bprintf(
 			Where,
-			" %s (%llu.%dx)",
+			" %s (%lu.%ldx)",
 			progressbar,
 			Self->AttackMultiplier / ATTACK_MULTIPLIER_BASE,
 			Self->AttackMultiplier % ATTACK_MULTIPLIER_BASE

@@ -61,20 +61,21 @@ static AttackData_t DoAttack(Attack_t *Self, Entity_t *Target, Entity_t *Attacke
 	
 	Transformation_t *Transformation = AskTransformation();
 
+
 //	char *Name = GetTransformationNameStr(Transformation);
 	String_t Name = GetTransformationNameStr(Transformation);
-	if (Transformation->Cost > Target->Energy) {
-		printf("Insufficient energy to use form [%s]\n", Name);
-		return NothingAttack.Attack(Self, Target, Attacker);
-	}
-	
 	char *cstr = Str_FromString(&Name);
-	printf("Using transformation %s.\n", cstr);
+	if (Transformation->Cost > Target->Energy) {
+		printf("Insufficient energy to use form [%s]\n", cstr);
+		Result = NothingAttack.Attack(Self, Target, Attacker);
+	} else {
+		printf("Using transformation %s.\n", cstr);
+
+		Target->EntityTransformation = Transformation;
+		RemoveEnergy(Target, Transformation->Cost);
+	}
+
 	free(cstr);
-
-	Target->EntityTransformation = Transformation;
-	RemoveEnergy(Target, Transformation->Cost);
-
 	return Result;
 }
 
