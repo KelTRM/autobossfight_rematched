@@ -5,18 +5,23 @@
 // Prompts user for input.
 // Result - String of user input of arbitrary length. Must be freed
 // EchoToBuffer - Echos result to buffer if true.
-void Prompt(const char *Prompt, char **Result, int EchoToBuffer) {
+String_t Prompt(String_t *Prompt, int EchoToBuffer) {
 	size_t Length = 0;
-	char *CurrentBuffer = malloc(Length+1);
+//	char *CurrentBuffer = malloc(Length+1);
 
-	if (CurrentBuffer == NULL)
-		goto nullbuffer;
+	String_t Result = Str_CreateString();
+	if (Prompt == NULL)
+		return;
+
+//		goto nullbuffer;
 
 	//fflush(stdin);
 	
-	printf("%s ", Prompt);
+	char *cstr = Str_FromString(Prompt);
+	printf("%s ", cstr);
+	free(cstr);
 
-	CurrentBuffer[0] = 0;
+//	CurrentBuffer[0] = 0;
 
 	char ch;
 	do {
@@ -24,29 +29,35 @@ void Prompt(const char *Prompt, char **Result, int EchoToBuffer) {
 		if (ch == '\r' || ch == '\n') continue;
 
 		Length++;
-		char *NewBuffer = realloc(CurrentBuffer, Length+1);
+//		char *NewBuffer = realloc(CurrentBuffer, Length+1);
+		int res = Str_ReallocStr(&Result, Result.Length + 1, 0);
 
-		if (NewBuffer == NULL)
-			goto nullbuffer;
+//		if (NewBuffer == NULL)
+//			goto nullbuffer;
+		if (res != 0)
+			return Result;
 
-		NewBuffer[Length-1] = ch;
-		NewBuffer[Length] = 0;
+//		NewBuffer[Length-1] = ch;
+//		NewBuffer[Length] = 0;
+		Result.Chars[Result.Length++] = ch;
 
-		CurrentBuffer = NewBuffer;
+//		CurrentBuffer = NewBuffer;
 	} while (ch != '\n');
 
 	if (EchoToBuffer != 0) {
 		RefreshScreen();
-		printf(CurrentBuffer);
+		cstr = Str_FromString(&Result);
+		printf("%s", cstr);
+		free(cstr);
 	}
 
-	*Result = CurrentBuffer;
+//	*Result = CurrentBuffer;
 
-	return;
+	return Result;
 
-nullbuffer:
+//nullbuffer:
 //	printf("Recieved null on Prompt.");
-	if (CurrentBuffer != NULL)
-		free(CurrentBuffer);
-	*Result = NULL;
+//	if (CurrentBuffer != NULL)
+//		free(CurrentBuffer);
+//	*Result = NULL;
 }
