@@ -1,5 +1,6 @@
 #pragma once
 
+#include"../string/strings.h"
 #include"console_manager/console.h"
 #include"color/color.h"
 #include<entity.h>
@@ -13,7 +14,8 @@
 
 int AskAttack(Entity_t *CurrentPlayer, uint64_t Round);
 int RefreshScoreboard(int PreserveCursorPosition);
-void Prompt(const char *Prompt, char **Result, int EchoToBuffer);
+//void Prompt(const char *Prompt, char **Result, int EchoToBuffer);
+String_t Prompt(String_t *Prompt, int EchoToBuffer);
 char *ProgressBar(uint8_t Percentage, uint64_t Precision, Color_t ProgressBarColor);
 size_t UTF8_Strlen(const char *str);
 Entity_t *SelectEntity(Entity_t **Entities, size_t EntityCount);
