@@ -5,7 +5,7 @@
 // Prompts user for input.
 // Result - String of user input of arbitrary length. Must be freed
 // EchoToBuffer - Echos result to buffer if true.
-String_t Prompt(String_t *StrPrompt, int EchoToBuffer) {
+String_t Prompt(void *StrPrompt, int EchoToBuffer) {
 	size_t Length = 0;
 //	char *CurrentBuffer = malloc(Length+1);
 
@@ -14,8 +14,8 @@ String_t Prompt(String_t *StrPrompt, int EchoToBuffer) {
 		return Result;
 
 	String_t Prompt;
-	if (StrPrompt->StringIndicator != 0xFF)
-		Prompt = Str_ToString((char*)StrPrompt);
+	if (((String_t*)StrPrompt)->StringIndicator != 0xFF)
+		Prompt = Str_ToString(StrPrompt);
 	else
 		Prompt = Str_Copy(StrPrompt);
 
