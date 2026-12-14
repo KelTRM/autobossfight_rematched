@@ -89,27 +89,33 @@ Transformation_t *AskTransformation(void) {
 	SwitchBuffer(Buffer);
 
 	while (1) {
-		char *Response = NULL;
-		Prompt("\nSelect a transformation.", &Response, 0);
+//		char *Response = NULL;
+//		Prompt("\nSelect a transformation.", &Response, 0);
+		String_t Response = Prompt("\nSelect a transformation.", 0);
 
-		if (Response == NULL) {
+		if (Response.Chars == NULL) {
 			printf("Failed to read a response. Please try again.\n");
 			sleep(1000);
 			continue;
 		}
 
 		TransformationID_t Choice;
-		Choice = atoll(Response);
+
+		char *cstr = Str_FromString(&Response);
+		Choice = atoll(cstr);
 
 		CurrentTransformation = GetTransformationAtIndex(Choice);
 		if (CurrentTransformation == NULL || Choice == 0) {
 			printf("Unknown transformation '%s'. Please select a valid transformation\n",
-					Response);
-			free(Response);
+					cstr);
+			//free(Response);
+			free(cstr);
+			Str_DeleteString(&Response);
 
 			sleep(1000);
 			continue;
 		}
+		free(cstr);
 
 		break;
 	}

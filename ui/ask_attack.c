@@ -69,38 +69,39 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 		BUFHANDLE b = CreateBuffer();
 		CopyBuffer(INVALID_BUFFER_HANDLE, b);
 
-		char *Result;
-		Prompt("Which attack are you gonna use?", &Result, 0);
+		String_t Result = Prompt("Which attack are you gonna use?", 0);
 
 		CopyBuffer(b, INVALID_BUFFER_HANDLE);
 		RefreshScreen();
 
 		DeleteBuffer(b);
 
-		int IsCmd = ProcessDebugCmd(Result);
+		int IsCmd = ProcessDebugCmd(Result);	// come back to this
+		char *cstr = Str_FromString(&Result);
 		if (IsCmd != 0) {
-			write_log(Info, "Recieved command '%s'", Result+1);
+			write_log(Info, "Recieved command '%s'", cstr+1);
 			sleep(1000);
 			continue;
 		}
 
-		if (Result == NULL) {
+		if (Result.Chars == NULL) {
 			printf("[ERROR] Failed to prompt.\n");
 			break;
 		}
 
-		AttackID_t AttackID = atoi(Result);
-
+		AttackID_t AttackID = atoi(cstr);
 		Attack = GetAttackAtIndex(AttackID);
 
 		if (Attack == NULL || AttackID == 0) {
-			printf("Invalid Attack '%s'. Please choose a valid attack.\n", Result);
+			printf("Invalid Attack '%s'. Please choose a valid attack.\n", cstr);
+			free(cstr);
 			sleep(1000);
 		
-			free(Result);
+//			free(Result);
 			continue;
 		}
-		free(Result);
+		free(cstr);
+//		free(Result);
 
 		if (Attack->Available(Attack, CurrentPlayer) == 0) {
 			printf("Attack %s is not yet available.\n", Attack->AttackName);
@@ -121,22 +122,26 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 
 			//char *Result;
 			write_verbose(Info, "Confirming attack...", "");
-			Prompt("Are you sure you want to use this attack?", &Result, 0);
+			String_t Result = Prompt("Are you sure you want to use this attack?", 0);
 
 			CopyBuffer(b, INVALID_BUFFER_HANDLE);
 			RefreshScreen();
 
 			DeleteBuffer(b);
 
-			if (Result[0] == 'y') {
+			Codepoint_t First = Result.Chars[0];
+			Str_DeleteString(&Result);
+
+			if (First == 'y') {
 				write_log(Info, "Player has confirmed attack %s", Attack->AttackName);
 
 				ChosenAttack = AttackID-1;
 				break;
-			} else if (Result[0] == 'n') {
+			} else if (First == 'n') {
 				write_verbose(Info, "Player has rejected attack %s", Attack->AttackName);
 				break;
-			} else continue;
+			};
+			// pretty sure there used to be a memory leak here?
 		}
 
 		flush_debug();
