@@ -9,11 +9,11 @@
 #include"strings.h"
 #include"ui.h"
 #include"../debug/debug.h"
+#include"debug_processor/debug_processor.h"
 
 #define ATTACK_DISPLAY_FORMAT		"To use a %s use %s"
 
 void PrintAttack(Attack_t *Attack, size_t NamePadding, size_t MaxID);
-int ProcessDebugCmd(const char *Cmd);
 
 int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 	ClearScreen();
@@ -76,7 +76,7 @@ int AskAttack(Entity_t *CurrentPlayer, uint64_t Round) {
 
 		DeleteBuffer(b);
 
-		int IsCmd = ProcessDebugCmd(Result);	// come back to this
+		int IsCmd = ProcessDebugCmd(&Result);	// come back to this
 		char *cstr = Str_FromString(&Result);
 		if (IsCmd != 0) {
 			write_log(Info, "Recieved command '%s'", cstr+1);

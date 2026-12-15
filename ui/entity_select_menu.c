@@ -32,15 +32,16 @@ Entity_t *SelectEntity(Entity_t **Entities, size_t EntityCount) {
 	SwitchBuffer(SelectionMenu);
 
 	Entity_t *ChosenEntity = NULL;
-	char *Response;
+	String_t Response = Str_CreateString();
 
 	while (ChosenEntity == NULL) {
-		Prompt("\nPlease select a target", &Response, 1);
+		Response = Prompt("\nPlease select a target", 1);
 
-		if (Response == NULL) {
+		if (Response.Chars == NULL) {
 			break;
 		} else {
-			size_t EntityNum = atoll(Response);
+//			size_t EntityNum = atoll(Response);
+			uint64_t EntityNum = Str_ToU64(&Response);
 
 			if (EntityNum == 0 || EntityNum > EntityCount) {
 				printf("Invalid target %s. Please select a valid target.\n", Response);
@@ -54,8 +55,9 @@ Entity_t *SelectEntity(Entity_t **Entities, size_t EntityCount) {
 	SwitchBuffer(MainBuffer);
 	DeleteBuffer(SelectionMenu);
 
-	if (Response != NULL)
-		free(Response);
+	Str_DeleteString(&Response);
+//	if (Response != NULL)
+//		free(Response);
 
 	return ChosenEntity;
 }

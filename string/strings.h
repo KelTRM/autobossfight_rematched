@@ -48,6 +48,10 @@ size_t CalculateDigitsInNumber(uint64_t n, int Radix);	// Returns the base-radix
 String_t Str_IntToStrU64(uint64_t n, int Radix);	// Returns (unsigned) n as a base-radix string
 String_t Str_IntToStrS64(int64_t n, int Radix);		// Returns (signed) n as a base-radix string
 
+int Str_IsWhitespace(Codepoint_t Code);
+
+#include"strtoi.h"
+
 // #if so _Generic can be used with newer stdc versions. assume signed on older stdc
 #if __STDC_VERSION__ >= 201112L
 

@@ -9,8 +9,6 @@ size_t BossCount = 0;
 Entity_t *Entities;
 size_t EntityCount;
 
-// #define ArrayLength(array)	(sizeof(array) / sizeof(*array))
-
 void InitEntities(void *Lua) {
 	DefMgr_t Players;
 	DefMgr_t Bosses;

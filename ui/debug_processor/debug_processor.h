@@ -12,6 +12,7 @@ const char **ToTraditionalArgv(int argc, const char *argv);
 int ParamRange(int argc, const char **argv, int min, int max);
 Entity_t *GetEntityFromName(const char *Name);
 int ColorTst(int argc, const char **argv);
+int ProcessDebugCmd(String_t *cmd);
 
 enum CommandType {
 	CMD_INFO=0x00,
