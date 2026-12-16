@@ -197,3 +197,27 @@ uint64_t Str_ToU64(String_t *Text, String_t *Left) {
 
 	return n;
 }
+
+uint32_t Str_ToU32(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > UINT32_MAX)
+		return 0;
+
+	return n;
+}
+
+uint16_t Str_ToU16(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > UINT16_MAX)
+		return 0;
+
+	return n;
+}
+
+uint8_t Str_ToU8(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > UINT8_MAX)
+		return 0;
+
+	return n;
+}
