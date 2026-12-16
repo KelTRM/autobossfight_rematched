@@ -41,10 +41,12 @@ Entity_t *SelectEntity(Entity_t **Entities, size_t EntityCount) {
 			break;
 		} else {
 //			size_t EntityNum = atoll(Response);
-			uint64_t EntityNum = Str_ToU64(&Response);
+			uint64_t EntityNum = Str_ToU64(&Response, NULL);
 
 			if (EntityNum == 0 || EntityNum > EntityCount) {
-				printf("Invalid target %s. Please select a valid target.\n", Response);
+				char *str = Str_FromString(&Response);
+				printf("Invalid target %s. Please select a valid target.\n", str);
+				free(str);
 				continue;
 			}
 

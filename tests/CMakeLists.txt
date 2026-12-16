@@ -28,8 +28,22 @@ target_link_libraries(concat_str
 		autobossfight_string
 )
 
+add_executable(str_int_conv)
+target_sources(str_int_conv
+	PRIVATE
+		string/str_int_conv.c
+)
+
+target_link_libraries(str_int_conv
+	PUBLIC
+		autobossfight_string
+)
+
 add_test(NAME conv_str
 	COMMAND conv_str)
 
 add_test(NAME concat_str
 	COMMAND concat_str)
+
+add_test(NAME str_int_conv
+	COMMAND str_int_conv)

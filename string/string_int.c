@@ -2,6 +2,7 @@
 #include<ctype.h>
 #include"../utils/array_len.h"
 #include"strings.h"
+#include "strtoi.h"
 
 char Digits[] = "0123456789ABCDEF";
 
@@ -73,18 +74,58 @@ int Str_IsWhitespace(Codepoint_t Code) {
 
 enum ParseState {
 	PS_START,
-	PS_START_NUM,
+//	PS_START_NUM,
 	PS_BASE,
 	PS_READ,
 };
 
-int64_t Str_ToS64(String_t *Text, String_t *Leftover) {
+enum ParseErr {
+	E_NONE,
+	E_OOB,
+	E_INVAL
+};
+
+int Charmap[255] = {
+	['0']=0x0,
+	['1']=0x1,
+	['2']=0x2,
+	['3']=0x3,
+	['4']=0x4,
+	['5']=0x5,
+	['6']=0x6,
+	['7']=0x7,
+	['8']=0x8,
+	['9']=0x9,
+	['A']=0xA,
+	['B']=0xB,
+	['C']=0xC,
+	['D']=0xD,
+	['E']=0xE,
+	['F']=0xF,
+};
+
+int AddOverflows(uint64_t a, uint64_t b) {
+	if (a+b < a) return 1;
+	return 0;
+}
+
+int MultOverflows(uint64_t a, uint64_t b) {
+	if (a != 0 && (a*b) / a != b) return 1;
+	return 0;
+}
+
+uint64_t Str_ToAster(String_t *Text, String_t *Leftover, int *Err, int *Sign) {
+	*Sign = 1;
 	int Base = 10; // >0 for positive, <0 for negative
+
+	uint64_t Result = 0;
+
+	int c = 1;
 
 	if (Text == NULL) return 0;
 
 	enum ParseState State = PS_START;
-	for (size_t i = 0; i < Text->Length; i++) {
+	for (size_t i = 0; i < Text->Length && c; i++) {
 		Codepoint_t ch = Text->Chars[i];
 		switch (State) {
 			case PS_START:
@@ -92,26 +133,67 @@ int64_t Str_ToS64(String_t *Text, String_t *Leftover) {
 					break;
 
 				if (ch == '-') {
-					Base = -Base;
+//					Base = -Base;
+					*Sign = -1;
 					break;
 				}
 				if (ch == '+') break;
 
 				if (isascii(ch) && isdigit(ch)) {
 					if (ch == '0') State = PS_BASE;
-					else { ; }
+					else { State = PS_READ; i--; }
 				}
 
-			case PS_START_NUM:
 				break;
 
 			case PS_BASE:
-				if (ch == 'x') {
-					
+				if (ch == 'x' || ch == 'X') {
+					Base = 16;
+				} else {
+					Base = 8;
+					i--;
 				}
 
-			case PS_READ:
+				State = PS_READ;
+				break;
 
+			case PS_READ:
+				if (!isxdigit(ch)) {
+					c = 0;
+					break;
+				}
+
+				char chr = ch;
+				if (MultOverflows(Result, Base)) c = 0;
+				Result *= Base;
+
+				int Val = Charmap[(int)chr];
+				
+				if (AddOverflows(Result, Val)) c = 0;
+				Result += Val;
+
+				if (c == 0) *Err = E_OOB;
+				if (Val > Base) {
+					c = 0;
+					*Err = E_INVAL;
+				}
+
+				break;
 		}
 	}
+
+	if (*Err == E_NONE)
+		return Result;
+	else
+		return 0;
+}
+
+uint64_t Str_ToU64(String_t *Text, String_t *Left) {
+	int Err=E_NONE, Sign=0;
+	uint64_t n = Str_ToAster(Text, Left, &Err, &Sign);
+
+	if (Sign < 0) return 0;
+	if (Err != E_NONE) return 0;
+
+	return n;
 }

@@ -11,7 +11,8 @@ int DetectDebugCommand(const char *IsDbg);
 // ERROR CODE RANGE INT_MIN - -1 RESERVED FOR PROCESSOR ERROR
 // ERROR CODE 0 = SUCCESS
 // ERROR CODE 1 - INT_MAX RESERVED FOR COMMAND ERROR
-int ProcessDebugCmd(const char *Cmd) {
+int ProcessDebugCmd(String_t *Command) {
+	char *Cmd = Str_FromString(Command);	// TODO: TEMPORARY SOLUTION. FIX LATER. LEAKS MEMORY
 	int IsDebug = DetectDebugCommand(Cmd);
 	if (IsDebug == 0) return 0;
 
