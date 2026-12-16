@@ -221,3 +221,37 @@ uint8_t Str_ToU8(String_t *Text, String_t *Left) {
 
 	return n;
 }
+
+int64_t Str_ToS64(String_t *Text, String_t *Left) {
+	int Err=E_NONE, Sign=0;
+	uint64_t n = Str_ToAster(Text, Left, &Err, &Sign);
+
+	if (n > INT64_MAX + (Sign > 0 ? 0 : 1)) return 0; // extra complexity since INT64_MIN is 1 less than -INT64_MAX
+	if (Err != E_NONE) return 0;
+
+	return Sign > 0 ? n : -n;
+}
+
+int32_t Str_ToS32(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > INT32_MAX)
+		return 0;
+
+	return n;
+}
+
+int16_t Str_ToS16(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > UINT16_MAX)
+		return 0;
+
+	return n;
+}
+
+int8_t Str_ToS8(String_t *Text, String_t *Left) {
+	uint64_t n = Str_ToU64(Text, Left);
+	if (n > UINT8_MAX)
+		return 0;
+
+	return n;
+}
